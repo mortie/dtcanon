@@ -12,6 +12,8 @@ not according to the devicetree syntax spec.
 It is probably not 100% correct.
 There are probably correct .dts files which DTCanon can't parse,
 and there are definitely incorrect .dts files which DTCanon *can* parse.
+However I've been using it for a while now and ironed out bugs as I've encountered them,
+so it's pretty robust by now.
 
 If you find examples of valid devicetree syntax which DTCanon fails to parse,
 please file a bug.
@@ -113,6 +115,18 @@ Options:
 ```
 
 ## Examples
+
+### Get a complete devicetree from a kernel tree
+
+Say you have a kernel tree in `kernel-source` and you want to produce
+a complete and searchable reference devicetree in a single file.
+You can run:
+
+```
+$ dtcanon.py --kernel kernel-source kernel-source/arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dts
+```
+
+(replace the path with the actual path in question)
 
 ### Diff two versions of a devicetree
 
