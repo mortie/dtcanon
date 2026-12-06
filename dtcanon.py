@@ -494,13 +494,14 @@ if len(sys.argv) <= 1:
     print("               but this is often useful for diffing.")
     print("  --locations: Annotate nodes with their locations in the input file.")
     print("  --symbolize: Add labels to nodes from a symbols table, if any.")
+    print("  --kernel <dir>: Add includes relevant for the kernel in <dir>.")
     exit(1)
 
 args = ["cpp", "-nostdinc", "-undef", "-xassembler-with-cpp"]
 outfile = sys.stdout
 flatten = False
-tag_locations = False
 symbolize = False
+tag_locations = False
 idx = 1
 while idx < len(sys.argv):
     arg = sys.argv[idx]
@@ -515,6 +516,12 @@ while idx < len(sys.argv):
         tag_locations = True
     elif arg == "--symbolize":
         symbolize = True
+    elif arg == "--kernel":
+        idx += 1
+        kernel_dir = sys.argv[idx]
+        args += [
+            f"-I{kernel_dir}/include",
+        ]
     else:
         args += [arg]
     idx += 1
